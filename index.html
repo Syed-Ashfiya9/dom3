@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Debugging Task - Fixed</title>
+</head>
+<body>
+  <p id="message">Original Message</p>
+  <button id="textButton">Change Text</button>
+  <br><br>
+  <div id="box" style="width: 100px; height: 100px; background-color: lightgray;"></div>
+  <button id="colorButton">Change Background</button>
+
+  <script>
+    // Wait for DOM to be ready (optional but safe)
+    document.addEventListener('DOMContentLoaded', () => {
+      // FIXED: Corrected selector id ('massage' -> 'message')
+      const para = document.querySelector('#message'); // Fixed id typo
+
+      // FIXED: Use correct DOM method to fetch element by id (getElementByName -> getElementById)
+      const textButton = document.getElementById('textButton'); // Fixed method name and usage
+
+      // FIXED: Use the correct event registration method (addClickEventListener -> addEventListener)
+      textButton.addEventListener('click', () => { // Fixed event method name
+        // FIXED: Use correct property to change text (contentText -> textContent)
+        para.textContent = 'New Message'; // Fixed property
+      });
+
+      const box = document.getElementById('box');
+      const colorButton = document.getElementById('colorButton');
+
+      colorButton.addEventListener('click', () => {
+        // FIXED: Corrected typo in 'style' (styl -> style)
+        box.style.backgroundColor = 'blue'; // Fixed property name
+      });
+    });
+  </script>
+</body>
+</html>
